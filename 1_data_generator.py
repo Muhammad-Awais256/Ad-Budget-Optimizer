@@ -13,7 +13,7 @@ NUM_RECORDS = int(sys.argv[1]) if len(sys.argv) > 1 else 1000000
 platforms = ['Facebook', 'Instagram', 'Google', 'TikTok', 'YouTube']
 campaigns = ['Summer_Sale', 'Winter_Sale', 'New_Launch', 'Brand_Awareness', 'Retargeting']
 genders = ['Male', 'Female', 'Other']
-cities = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad']
+cities = ['Karachi', 'Lahore','Islamabad', 'Rawalpindi', 'Faisalabad']
 devices = ['Mobile', 'Desktop', 'Tablet']
 
 print(f"⏳ Generating {NUM_RECORDS} records... (Thoda waqt lagega)")
@@ -22,7 +22,6 @@ print(f"⏳ Generating {NUM_RECORDS} records... (Thoda waqt lagega)")
 start_date = datetime(2026, 1, 1)
 
 data = []
-
 for i in range(NUM_RECORDS):
     platform = random.choice(platforms)
     campaign = random.choice(campaigns)
@@ -82,11 +81,10 @@ for i in range(NUM_RECORDS):
         random.choice(cities),
         random.choice(devices)
     ])
-
+    
 # DataFrame banayein
 columns = ['date', 'campaign', 'platform', 'impressions', 'clicks', 'spend', 'conversions', 'revenue', 'age', 'gender', 'city', 'device']
 df = pd.DataFrame(data, columns=columns)
-
 # CSV mein save karein
 filename = f"ad_data_{NUM_RECORDS}.csv"
 df.to_csv(filename, index=False)
